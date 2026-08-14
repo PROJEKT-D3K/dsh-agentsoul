@@ -1,5 +1,10 @@
 # AgentSoul for DeepSeek Harness
 
+[![CI](https://github.com/yuhui-sama/dsh-agentsoul/actions/workflows/ci.yml/badge.svg)](https://github.com/yuhui-sama/dsh-agentsoul/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/yuhui-sama/dsh-agentsoul)](https://github.com/yuhui-sama/dsh-agentsoul/blob/main/LICENSE)
+[![Stars](https://img.shields.io/github/stars/yuhui-sama/dsh-agentsoul)](https://github.com/yuhui-sama/dsh-agentsoul)
+[![Node](https://img.shields.io/badge/node-%3E%3D22-339933)](https://nodejs.org/)
+
 AgentSoul 是 DeepSeek Harness 的本地人格、身份、状态与长期记忆层插件。
 
 核心设计理念：SOUL / IDENTITY / USER / STATE 四层人格文件、本地记忆、人格保护、
