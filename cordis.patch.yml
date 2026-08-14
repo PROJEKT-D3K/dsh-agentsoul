@@ -1,0 +1,19 @@
+# AgentSoul bundle patch for DeepSeek Harness profiles.
+#
+# The dsh-base layer already provides every service this row needs
+# (systemPrompt sections, the tools registry, session events), so one insert
+# is the whole patch. The plugin's own defaults cover configuration; override
+# anything by row id `agentsoul` in the profile's own cordis.patch.yml:
+#
+#   - id: agentsoul
+#     config:
+#       path: 'D:/my-agentsoul-data'
+#       memory:
+#         recentLimit: 10
+#
+# The profile launcher applies this layer on every startup, so AgentSoul
+# loads globally and automatically with the harness.
+
+- insert:
+    - id: agentsoul
+      name: '@agentsoul/dsh-agentsoul'

@@ -1,0 +1,18 @@
+# Dependencies (local test-only dev links; the plugin itself has no runtime deps)
+node_modules/
+
+# Logs and temp files
+*.log
+*.tmp
+*.pid
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local runtime data (never commit personality files or memory)
+agentsoul/
+
+# Local publish helper (hardcodes the author's GitHub identity)
+push-to-github.ps1
