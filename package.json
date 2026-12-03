@@ -1,16 +1,22 @@
 {
   "name": "@agentsoul/dsh-agentsoul",
-  "version": "1.2.1",
-  "description": "AgentSoul for DeepSeek Harness — a local personality, identity, state and long-term memory layer. Auto-loads as a bundle plugin on every dsh startup.",
+  "version": "1.5.0",
+  "description": "AgentSoul for DeepSeek Harness — a local personality, identity, state and long-term memory layer, with switchable personality presets, per-workspace injection settings and every option editable from the settings page.",
   "type": "module",
   "main": "lib/index.js",
+  "icon": "icon.svg",
   "exports": {
     ".": "./lib/index.js",
-    "./package.json": "./package.json"
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
   },
   "files": [
     "lib/**/*.js",
     "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
     "README.md"
   ],
   "license": "MIT",
@@ -20,6 +26,10 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
     }
   },
   "peerDependencies": {
@@ -29,7 +39,8 @@
     "@deepseek-ai/dsh-tools": "*"
   },
   "scripts": {
-    "test": "node tests/agentsoul.test.js"
+    "test": "node tests/agentsoul.test.js && node tests/presets.test.js && node tests/config.test.js",
+    "test:client": "node tests/client-bundle-smoke.cjs lib/client.js && node tests/client-render.cjs lib/client.js"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "*",

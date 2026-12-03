@@ -244,7 +244,7 @@ function mockContext() {
   }
 }
 
-test('apply: registers ordered sections, memory context, capture and five tools', () => {
+test('apply: registers ordered sections, memory context, capture and six tools', () => {
   const dir = tempDir('apply-1')
   writeFileSync(join(dir, 'SOUL.md'), 'soul')
   const { sections, contexts, tools, listeners, ctx } = mockContext()
@@ -271,6 +271,7 @@ test('apply: registers ordered sections, memory context, capture and five tools'
     'agentsoul_memory_list',
     'agentsoul_memory_search',
     'agentsoul_personality_reload',
+    'agentsoul_preset',
     'agentsoul_status',
   ])
 
